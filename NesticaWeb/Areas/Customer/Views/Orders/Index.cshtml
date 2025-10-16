@@ -1,0 +1,26 @@
+﻿@model IEnumerable<NesticaWeb.Models.Order>
+
+<div class="container mt-5">
+    <h2>Your Orders</h2>
+    <table class="table table-bordered mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.CreatedAt.ToShortDateString()</td>
+                    <td>@order.TotalPrice.ToString("C")</td>
+                    <td>@order.OrderDetails</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

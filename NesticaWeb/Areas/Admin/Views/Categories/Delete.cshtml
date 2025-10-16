@@ -1,0 +1,22 @@
+﻿@model NesticaWeb.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<h2 class="text-center text-danger mb-4">🗑 Delete Category</h2>
+
+<div class="alert alert-warning">
+    <h5>Are you sure you want to delete <strong>@Model.Name</strong>?</h5>
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+</dl>
+
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,99 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background-color: #343a40;
+            color: #fff;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+
+            .sidebar a {
+                color: #ddd;
+                text-decoration: none;
+                display: block;
+                padding: 10px 20px;
+            }
+
+                .sidebar a:hover {
+                    background-color: #495057;
+                    color: #fff;
+                }
+
+        .content {
+            padding: 20px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin Dashboard</a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm">🏠 Home</a>
+                <form asp-area="" asp-controller="Account" asp-action="Login" method="post" >
+                    @Html.AntiForgeryToken()
+                    <button type="submit">Logout</button>
+                </form>
+
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <h5 class="text-center mb-4">📋 Menu</h5>
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+                <a asp-area="Admin" asp-controller="Products" asp-action="Index">🛒 Products</a>
+                <a asp-area="Admin" asp-controller="Categories" asp-action="Index">📊 Categories</a>
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index">📦 Orders</a>
+                <a asp-area="Admin" asp-controller="Users" asp-action="Index">👥 Users</a>
+            </div>
+
+            <!-- Main content -->
+            <div class="col-md-10 content">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-4 text-muted small">
+        <hr />
+        <p>© @DateTime.Now.Year - Admin Panel | BookStore</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

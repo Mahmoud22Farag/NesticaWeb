@@ -1,0 +1,36 @@
+﻿@model IEnumerable<NesticaWeb.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<h2 class="text-center mb-4">📂 Manage Categories</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Add New Category</a>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>
+                    <img src="@item.ImageUrl ?? " /products/default.jpg"" class="card-img-top" />
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,21 @@
+﻿@model List<NesticaWeb.Models.Category>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Categories</h2>
+
+<div class="row">
+    @foreach (var category in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <img src="@category.ImageUrl ?? " /images/default-category.jpg"" class="card-img-top" style="height:200px; object-fit:cover;" alt="@category.Name">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <h5 class="card-title">@category.Name</h5>
+                    <a href="@Url.Action("Products", "Home", new { area = "Customer", categoryId = category.Id })" class="btn btn-primary mt-2">View Products</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

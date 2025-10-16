@@ -1,0 +1,35 @@
+﻿@model IEnumerable<NesticaWeb.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<h2 class="text-center mb-4">📦 My Orders</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info text-center">
+        You haven’t placed any orders yet.
+        <a href="/Products" class="alert-link">Start shopping</a> 🛒
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var order in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Order #@order.Id</h5>
+                        <p><strong>Date:</strong> @order.CreatedAt.ToString("dd MMM yyyy")</p>
+                        <p><strong>Total:</strong> @order.TotalPrice.ToString("C")</p>
+                        <p><strong>Shipping Address:</strong> @order.ShippingAddress</p>
+                        <p><strong>Phone:</strong> @order.PhoneNumber</p>
+                        <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,20 @@
+﻿@model NesticaWeb.Models.Product
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-5">
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm" />
+        </div>
+        <div class="col-md-7">
+            <h2>@Model.Name</h2>
+            <p class="text-muted">@Model.Category?.Name</p>
+            <p>@Model.Description</p>
+            <h4>@Model.Price.ToString("C")</h4>
+
+            <form asp-area="Customer" asp-controller="Orders" asp-action="Create" method="post">
+                <input type="hidden" name="ProductId" value="@Model.Id" />
+                <button type="submit" class="btn btn-success mt-3">Add to Cart 🛒</button>
+            </form>
+        </div>
+    </div>
+</div>

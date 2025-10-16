@@ -1,0 +1,52 @@
+﻿@model IEnumerable<NesticaWeb.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Users Management";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">👥 Users Management</h2>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-area="Admin" asp-controller="Users" asp-action="Create" class="btn btn-success">
+            ➕ Add New User
+        </a>
+    </div>
+
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int i = 1;
+                    foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@user.UserName</td>
+                            <td>@user.Email</td>
+                            <td class="text-center">
+                                <a asp-area="Admin" asp-controller="Users" asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-warning">✏️ Edit</a>
+                                <a asp-area="Admin" asp-controller="Users" asp-action="Delete" asp-route-id="@user.Id" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No users found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
