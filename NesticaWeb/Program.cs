@@ -49,13 +49,25 @@ app.MapRazorPages();
 // ✅ تأكد الأدوار موجودة للمرة الأولى فقط
 using (var scope = app.Services.CreateScope())
 {
-    var services = scope.ServiceProvider;
-    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-    string[] roles = { "Admin", "Customer" };
-    foreach (var role in roles)
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+    // تأكد إن الدور Admin موجود
+    if (!await roleManager.RoleExistsAsync("Admin"))
+        await roleManager.CreateAsync(new IdentityRole("Admin"));
+
+    // شيّك لو الأدمن مش موجود
+    var adminEmail = "admin@site.com";
+    var adminUser = await userManager.FindByEmailAsync(adminEmail);
+    if (adminUser == null)
     {
-        if (!await roleManager.RoleExistsAsync(role))
-            await roleManager.CreateAsync(new IdentityRole(role));
+        var newAdmin = new ApplicationUser
+        {
+            UserName = adminEmail,
+            Email = adminEmail
+        };
+        await userManager.CreateAsync(newAdmin, "Admin@123");
+        await userManager.AddToRoleAsync(newAdmin, "Admin");
     }
 }
 

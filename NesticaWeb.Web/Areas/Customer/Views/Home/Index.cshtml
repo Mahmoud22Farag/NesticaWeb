@@ -1,0 +1,571 @@
+﻿@using Nestica.Models.ViewModels
+@model HomeViewModel
+@{
+    ViewData["Title"] = "الصفحة الرئيسية";
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+}
+
+@section Styles {
+    <style>
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(107, 91, 80, 0.85), rgba(44, 36, 25, 0.85)), url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920') center/cover;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-hero {
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+            .btn-hero:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            }
+
+        /* Features Section */
+        .features-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+            .feature-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6B5B50, #D4A574);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 4rem 0;
+            background: #f5f5f5;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+                color: #2C2419;
+                font-weight: bold;
+                margin-bottom: 1rem;
+            }
+
+            .section-title p {
+                color: #666;
+                font-size: 1.1rem;
+            }
+
+        .category-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .category-card:hover {
+                transform: scale(1.05);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .category-name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+            .product-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #D4A574;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+            .action-btn:hover {
+                background: #6B5B50;
+                color: white;
+                transform: scale(1.1);
+            }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #999;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #6B5B50;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: #6B5B50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+            .add-to-cart-btn:hover {
+                background: #4A3F35;
+                transform: translateY(-2px);
+            }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, #6B5B50, #2C2419);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+            .newsletter-form .input-group {
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            }
+
+            .newsletter-form input {
+                padding: 1rem 1.5rem;
+                border: none;
+                font-size: 1rem;
+            }
+
+            .newsletter-form button {
+                padding: 1rem 2.5rem;
+                background: #D4A574;
+                border: none;
+                color: white;
+                font-weight: bold;
+                transition: all 0.3s;
+            }
+
+                .newsletter-form button:hover {
+                    background: #B8915F;
+                }
+
+      
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 hero-content">
+                <h1>اكتشف عالم الأثاث الفاخر</h1>
+                <p>تصاميم عصرية وجودة لا مثيل لها تجعل منزلك أكثر راحة وأناقة</p>
+                <div class="d-flex gap-3">
+                    <a asp-action="Products" class="btn btn-light btn-hero">
+                        <i class="fas fa-shopping-bag me-2"></i>
+                        تسوق الآن
+                    </a>
+                    <a asp-action="About" class="btn btn-outline-light btn-hero">
+                        اعرف المزيد
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 fade-in">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h5>شحن مجاني</h5>
+                    <p class="text-muted">شحن مجاني لجميع الطلبات</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 fade-in" style="animation-delay: 0.1s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>ضمان الجودة</h5>
+                    <p class="text-muted">ضمان شامل على المنتجات</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 fade-in" style="animation-delay: 0.2s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo-alt"></i>
+                    </div>
+                    <h5>استرجاع مجاني</h5>
+                    <p class="text-muted">إمكانية الاسترجاع خلال 14 يوم</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 fade-in" style="animation-delay: 0.3s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h5>دعم 24/7</h5>
+                    <p class="text-muted">خدمة عملاء متاحة دائماً</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>تصفح حسب الفئة</h2>
+            <p>اختر الفئة المناسبة لاحتياجاتك</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var category in Model.Categories)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <a asp-action="Products" asp-route-categoryId="@category.Id" class="text-decoration-none">
+                        <div class="category-card">
+                            <img src="@(string.IsNullOrEmpty(category.ImageUrl) ? "https://via.placeholder.com/400x250?text=" + category.Name : category.ImageUrl)"
+                                 alt="@category.Name" class="category-image">
+                            <div class="category-overlay">
+                                <h3 class="category-name">@category.Name</h3>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-action="Products" class="btn btn-primary btn-lg">
+                <i class="fas fa-th me-2"></i>
+                عرض جميع الفئات
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Products Section -->
+<section class="products-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>أحدث المنتجات</h2>
+            <p>اكتشف أحدث إضافاتنا من الأثاث العصري</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var product in Model.LatestProducts)
+            {
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://via.placeholder.com/300x280?text=" + product.Name : product.ImageUrl)"
+                                 alt="@product.Name" class="product-image">
+                            <span class="product-badge">جديد</span>
+                            <div class="product-actions">
+                                <button class="action-btn" onclick="addToCart(@product.Id)" title="أضف للسلة">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                                <a asp-action="ProductDetails" asp-route-id="@product.Id" class="action-btn" title="عرض التفاصيل">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">@product.Category.Name</div>
+                            <h5 class="product-title">@product.Name</h5>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">@product.Price.ToString("N0") ج.م</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart(@product.Id)">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-action="Products" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-shopping-bag me-2"></i>
+                عرض جميع المنتجات
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="products-section" style="background: #f5f5f5;">
+    <div class="container">
+        <div class="section-title">
+            <h2>المنتجات المميزة</h2>
+            <p>تشكيلة مميزة من أفضل منتجاتنا</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var product in Model.FeaturedProducts)
+            {
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://via.placeholder.com/300x280?text=" + product.Name : product.ImageUrl)"
+                                 alt="@product.Name" class="product-image">
+                            <span class="product-badge" style="background: #27AE60;">الأكثر مبيعاً</span>
+                            <div class="product-actions">
+                                <button class="action-btn" onclick="addToCart(@product.Id)">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                                <a asp-action="ProductDetails" asp-route-id="@product.Id" class="action-btn">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">@product.Category.Name</div>
+                            <h5 class="product-title">@product.Name</h5>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">@product.Price.ToString("N0") ج.م</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart(@product.Id)">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="container text-center">
+        <h2 class="mb-3">اشترك في نشرتنا البريدية</h2>
+        <p class="mb-4">احصل على آخر العروض والتحديثات مباشرة في بريدك الإلكتروني</p>
+        <form class="newsletter-form">
+            <div class="input-group">
+                <input type="email" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+                <button class="btn" type="submit">
+                    <i class="fas fa-paper-plane me-2"></i>
+                    اشترك الآن
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function addToCart(productId) {
+            $.ajax({
+                url: '@Url.Action("AddToCart", "Shop")',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    quantity: 1,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Show success message
+                        alert(response.message);
+                        // Update cart count
+                        updateCartCount();
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function() {
+                    alert('حدث خطأ أثناء إضافة المنتج للسلة');
+                }
+            });
+        }
+
+        function updateCartCount() {
+            // يمكنك إضافة Ajax request للحصول على عدد المنتجات في السلة
+            // وتحديث الـ badge
+        }
+    </script>
+}
+
+<!-- Anti-forgery token للـ AJAX requests -->
+@Html.AntiForgeryToken()

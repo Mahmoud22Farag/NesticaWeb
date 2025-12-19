@@ -1,0 +1,576 @@
+﻿@model Nestica.Models.ViewModels.ProductsViewModel
+@{
+    ViewData["Title"] = "المنتجات";
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+}
+
+@section Styles {
+    <style>
+        .products-header {
+            background: linear-gradient(135deg, #6B5B50, #2C2419);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+            .products-header h1 {
+                font-size: 2.5rem;
+                font-weight: bold;
+                margin-bottom: 0.5rem;
+            }
+
+        .breadcrumb {
+            background: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        .filters-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+            .filter-section:last-child {
+                border-bottom: none;
+                margin-bottom: 0;
+                padding-bottom: 0;
+            }
+
+            .filter-section h5 {
+                color: #2C2419;
+                font-weight: 600;
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+            }
+
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .category-item {
+            padding: 0.6rem 0;
+        }
+
+        .category-link {
+            color: #666;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+            .category-link:hover {
+                background: #f5f5f5;
+                color: #6B5B50;
+                padding-right: 1.5rem;
+            }
+
+            .category-link.active {
+                background: #6B5B50;
+                color: white;
+                font-weight: 600;
+            }
+
+        .category-count {
+            font-size: 0.85rem;
+            background: #f5f5f5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+        }
+
+        .category-link.active .category-count {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .products-toolbar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .view-mode-btns .btn {
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #666;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+            .view-mode-btns .btn.active {
+                background: #6B5B50;
+                color: white;
+                border-color: #6B5B50;
+            }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+            .product-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #D4A574;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .quick-actions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover .quick-actions {
+            opacity: 1;
+        }
+
+        .quick-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: #333;
+        }
+
+            .quick-btn:hover {
+                background: #6B5B50;
+                color: white;
+                transform: scale(1.1);
+            }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #999;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #6B5B50;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: #6B5B50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+            .add-to-cart-btn:hover {
+                background: #4A3F35;
+                transform: translateY(-2px);
+            }
+
+        .pagination {
+            margin-top: 3rem;
+        }
+
+        .page-link {
+            color: #6B5B50;
+            border: 2px solid #e0e0e0;
+            padding: 0.6rem 1rem;
+            margin: 0 0.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+            .page-link:hover {
+                background: #6B5B50;
+                color: white;
+                border-color: #6B5B50;
+            }
+
+        .page-item.active .page-link {
+            background: #6B5B50;
+            border-color: #6B5B50;
+        }
+
+        .no-products {
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+            .no-products i {
+                font-size: 5rem;
+                color: #ccc;
+                margin-bottom: 2rem;
+            }
+    </style>
+}
+
+<!-- Products Header -->
+<div class="products-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">الرئيسية</a></li>
+                <li class="breadcrumb-item active">المنتجات</li>
+            </ol>
+        </nav>
+        <h1>
+            @if (Model.SelectedCategoryId.HasValue)
+            {
+                var selectedCategory = Model.Categories.FirstOrDefault(c => c.Id == Model.SelectedCategoryId);
+                @selectedCategory?.Name
+            }
+            else
+            {
+                @:جميع المنتجات
+            }
+        </h1>
+        <p class="mb-0">اكتشف تشكيلتنا الواسعة من الأثاث العصري</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-4">
+            <div class="filters-sidebar">
+                <!-- Search -->
+                <div class="filter-section">
+                    <h5><i class="fas fa-search me-2"></i>بحث</h5>
+                    <form method="get">
+                        <input type="hidden" name="categoryId" value="@Model.SelectedCategoryId" />
+                        <input type="hidden" name="sortBy" value="@Model.SortBy" />
+                        <div class="input-group">
+                            <input type="text" name="search" class="form-control"
+                                   placeholder="ابحث عن منتج..." value="@Model.SearchTerm">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Categories -->
+                <div class="filter-section">
+                    <h5><i class="fas fa-th-large me-2"></i>الفئات</h5>
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <a asp-action="Products" asp-route-search="@Model.SearchTerm" asp-route-sortBy="@Model.SortBy"
+                               class="category-link @(!Model.SelectedCategoryId.HasValue ? "active" : "")">
+                                <span>جميع المنتجات</span>
+                                <span class="category-count">@Model.Categories.Sum(c => c.Products?.Count ?? 0)</span>
+                            </a>
+                        </li>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <li class="category-item">
+                                <a asp-action="Products" asp-route-categoryId="@category.Id"
+                                   asp-route-search="@Model.SearchTerm" asp-route-sortBy="@Model.SortBy"
+                                   class="category-link @(Model.SelectedCategoryId == category.Id ? "active" : "")">
+                                    <span>@category.Name</span>
+                                    <span class="category-count">@(category.Products?.Count ?? 0)</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="filter-section">
+                    <h5><i class="fas fa-star me-2"></i>روابط سريعة</h5>
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>العروض الخاصة</span>
+                                <i class="fas fa-tag"></i>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>الأكثر مبيعاً</span>
+                                <i class="fas fa-fire"></i>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>المنتجات الجديدة</span>
+                                <i class="fas fa-sparkles"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="col-lg-9">
+            <!-- Toolbar -->
+            <div class="products-toolbar">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="mb-0 text-muted">
+                            عرض <strong>@Model.Products.Count</strong> من أصل <strong>@((Model.CurrentPage - 1) * 12 + Model.Products.Count)</strong> منتج
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-end gap-2">
+                            <form method="get" class="d-flex gap-2">
+                                <input type="hidden" name="categoryId" value="@Model.SelectedCategoryId" />
+                                <input type="hidden" name="search" value="@Model.SearchTerm" />
+                                <input type="hidden" name="page" value="@Model.CurrentPage" />
+
+                                <select name="sortBy" class="form-select" onchange="this.form.submit()" style="width: auto;">
+                                    <option value="newest" selected="@(Model.SortBy == "newest")">الأحدث</option>
+                                    <option value="price_asc" selected="@(Model.SortBy == "price_asc")">السعر: من الأقل للأعلى</option>
+                                    <option value="price_desc" selected="@(Model.SortBy == "price_desc")">السعر: من الأعلى للأقل</option>
+                                    <option value="name" selected="@(Model.SortBy == "name")">الاسم</option>
+                                </select>
+                            </form>
+
+                            <div class="view-mode-btns btn-group">
+                                <button class="btn active">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="btn">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            @if (Model.Products.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var product in Model.Products)
+                    {
+                        <div class="col-lg-4 col-md-6">
+                            <div class="product-card">
+                                <div class="product-image-wrapper">
+                                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://via.placeholder.com/300x280?text=" + product.Name : product.ImageUrl)"
+                                         alt="@product.Name" class="product-image">
+
+                                    @* يمكنك إضافة badges حسب حالة المنتج *@
+                                    @if (product.CreatedAt > DateTime.Now.AddDays(-7))
+                                    {
+                                        <span class="product-badge">جديد</span>
+                                    }
+
+                                    <div class="quick-actions">
+                                        <button class="quick-btn" onclick="addToCart(@product.Id)" title="أضف للسلة">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </button>
+                                        <a asp-action="ProductDetails" asp-route-id="@product.Id" class="quick-btn" title="عرض التفاصيل">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <button class="quick-btn" title="أضف للمفضلة">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">@product.Category.Name</div>
+                                    <h5 class="product-title">
+                                        <a asp-action="ProductDetails" asp-route-id="@product.Id" class="text-decoration-none text-dark">
+                                            @product.Name
+                                        </a>
+                                    </h5>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="product-price">@product.Price.ToString("N0") ج.م</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addToCart(@product.Id)">
+                                        <i class="fas fa-shopping-cart me-2"></i>
+                                        أضف للسلة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Pagination -->
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            @if (Model.CurrentPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Products"
+                                       asp-route-page="@(Model.CurrentPage - 1)"
+                                       asp-route-categoryId="@Model.SelectedCategoryId"
+                                       asp-route-search="@Model.SearchTerm"
+                                       asp-route-sortBy="@Model.SortBy">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                            }
+
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                    <a class="page-link" asp-action="Products"
+                                       asp-route-page="@i"
+                                       asp-route-categoryId="@Model.SelectedCategoryId"
+                                       asp-route-search="@Model.SearchTerm"
+                                       asp-route-sortBy="@Model.SortBy">
+                                        @i
+                                    </a>
+                                </li>
+                            }
+
+                            @if (Model.CurrentPage < Model.TotalPages)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Products"
+                                       asp-route-page="@(Model.CurrentPage + 1)"
+                                       asp-route-categoryId="@Model.SelectedCategoryId"
+                                       asp-route-search="@Model.SearchTerm"
+                                       asp-route-sortBy="@Model.SortBy">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+            else
+            {
+                <div class="no-products">
+                    <i class="fas fa-search"></i>
+                    <h3>لم يتم العثور على منتجات</h3>
+                    <p class="text-muted">لا توجد منتجات تطابق معايير البحث الخاصة بك</p>
+                    <a asp-action="Products" class="btn btn-primary mt-3">
+                        <i class="fas fa-redo me-2"></i>
+                        إعادة تعيين الفلاتر
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addToCart(productId) {
+            $.ajax({
+                url: '@Url.Action("AddToCart", "Shop")',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    quantity: 1,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        alert(response.message);
+                        // Update cart count
+                        updateCartCount();
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function() {
+                    alert('حدث خطأ أثناء إضافة المنتج للسلة');
+                }
+            });
+        }
+
+        function updateCartCount() {
+            // Update cart badge
+        }
+    </script>
+}
+
+@Html.AntiForgeryToken()

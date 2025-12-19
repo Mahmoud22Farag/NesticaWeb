@@ -1,0 +1,48 @@
+:root {
+    --brand: #0d6efd;
+    --dark: #111827;
+    --soft: #f6f7fb;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --radius: 16px;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.bg-soft {
+    background: var(--soft);
+}
+
+.nav-glass {
+    background: rgba(17,24,39,.92);
+    backdrop-filter: blur(8px);
+}
+
+.footer {
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+.link-muted {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+    .link-muted:hover {
+        color: var(--dark);
+    }
+
+.card {
+    border: 0 !important;
+    border-radius: var(--radius) !important;
+}
+
+.shadow-soft {
+    box-shadow: 0 10px 30px rgba(0,0,0,.06) !important;
+}
+
+.btn, .form-control {
+    border-radius: 12px !important;
+}

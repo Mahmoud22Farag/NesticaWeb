@@ -1,0 +1,89 @@
+﻿@using Nestica.Models
+@model Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2 class="text-center mb-4">✏️ Edit Product</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data" class="shadow p-4 rounded bg-light">
+    <input type="hidden" asp-for="Id" />
+
+    <!-- Product Name -->
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label fw-bold"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label fw-bold"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label fw-bold"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <!-- Category -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Category</label>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <!-- Current Image -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Current Image</label><br />
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="Product Image" width="150" height="150" class="img-thumbnail mb-2 border" />
+        }
+        else
+        {
+            <p class="text-muted">No image uploaded.</p>
+        }
+    </div>
+
+    <!-- Upload New Image -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Upload New Image</label>
+        <input type="file" name="imageFile" id="imageInput" class="form-control" accept="image/*" />
+        <div class="form-text">Supported formats: JPG, JPEG, PNG (Max 5MB)</div>
+    </div>
+
+    <!-- New Image Preview -->
+    <div class="mb-3" id="previewContainer" style="display:none;">
+        <label class="form-label fw-bold">New Image Preview</label><br />
+        <img id="previewImage" class="img-thumbnail border" style="max-width:200px; height:auto;" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">💾 Update Product</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">↩️ Cancel</a>
+</form>
+
+@section Scripts {
+    <script>
+        // ✅ Preview new image before upload
+        document.getElementById("imageInput").addEventListener("change", function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById("previewImage");
+                    preview.src = e.target.result;
+                    document.getElementById("previewContainer").style.display = "block";
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+    <!-- Validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

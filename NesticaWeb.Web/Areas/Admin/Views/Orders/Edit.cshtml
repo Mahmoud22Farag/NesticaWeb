@@ -1,0 +1,25 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<h2 class="text-center mb-4">✏️ Edit Order Status</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="OrderDetails" class="form-label"></label>
+        <select asp-for="OrderDetails" class="form-select">
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

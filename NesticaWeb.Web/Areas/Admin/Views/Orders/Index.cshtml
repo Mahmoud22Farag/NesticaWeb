@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<h2 class="text-center mb-4">📦 Manage Orders</h2>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.User?.UserName</td>
+                <td>@item.OrderDate.ToShortDateString()</td>
+                <td>@item.TotalAmount.ToString("C")</td>
+                <td>@item.OrderDetails</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">View</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

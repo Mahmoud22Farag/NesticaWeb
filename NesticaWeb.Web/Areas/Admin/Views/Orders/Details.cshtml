@@ -1,0 +1,36 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h2 class="mb-4">🧾 Order #@Model.Id</h2>
+
+<p><strong>User:</strong> @Model.User?.UserName</p>
+<p><strong>Date:</strong> @Model.OrderDate.ToString("g")</p>
+<p><strong>Status:</strong> @Model.OrderDetails</p>
+<p><strong>Total:</strong> @Model.TotalAmount.ToString("C")</p>
+<p><strong>Address:</strong> @Model.Address</p>
+
+<h4 class="mt-4">Items</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderDetails)
+        {
+            <tr>
+                <td>@item.Product?.Name</td>
+                <td>@item.PriceAtTimeOfOrder.ToString("C")</td>
+                <td>@item.Quantity</td>
+                <td>@(item.PriceAtTimeOfOrder* item.Quantity).ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -3,7 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36408.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NesticaWeb", "NesticaWeb\NesticaWeb.csproj", "{6F9DA42B-68CD-4F51-A5D5-BA79DF4455CB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NesticaWeb.Web", "NesticaWeb.Web\NesticaWeb.Web.csproj", "{D96EBA78-7F41-49B9-80A0-85CF03C01E01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nestica.Utility", "Nestica.Utility\Nestica.Utility.csproj", "{77D823E1-6FD8-4FAB-B945-00882A4F11B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nestica.Models", "Nestica.Models\Nestica.Models.csproj", "{0C53ED6C-6C62-4FCB-92F3-501BEDBCE63F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nestica.DataAccess", "Nestica.DataAccess\Nestica.DataAccess.csproj", "{82FA7779-0CAF-464D-861D-6A046942B3C7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,15 +17,27 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{6F9DA42B-68CD-4F51-A5D5-BA79DF4455CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6F9DA42B-68CD-4F51-A5D5-BA79DF4455CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6F9DA42B-68CD-4F51-A5D5-BA79DF4455CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6F9DA42B-68CD-4F51-A5D5-BA79DF4455CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D96EBA78-7F41-49B9-80A0-85CF03C01E01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D96EBA78-7F41-49B9-80A0-85CF03C01E01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D96EBA78-7F41-49B9-80A0-85CF03C01E01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D96EBA78-7F41-49B9-80A0-85CF03C01E01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77D823E1-6FD8-4FAB-B945-00882A4F11B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77D823E1-6FD8-4FAB-B945-00882A4F11B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77D823E1-6FD8-4FAB-B945-00882A4F11B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77D823E1-6FD8-4FAB-B945-00882A4F11B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C53ED6C-6C62-4FCB-92F3-501BEDBCE63F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C53ED6C-6C62-4FCB-92F3-501BEDBCE63F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C53ED6C-6C62-4FCB-92F3-501BEDBCE63F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C53ED6C-6C62-4FCB-92F3-501BEDBCE63F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82FA7779-0CAF-464D-861D-6A046942B3C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82FA7779-0CAF-464D-861D-6A046942B3C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82FA7779-0CAF-464D-861D-6A046942B3C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82FA7779-0CAF-464D-861D-6A046942B3C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {0976541E-523E-436A-8F36-A521737BE147}
+		SolutionGuid = {6C226100-79AC-4F22-841C-2C3A12753EE9}
 	EndGlobalSection
 EndGlobal

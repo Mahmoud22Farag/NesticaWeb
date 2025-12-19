@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    var monthlySales = ViewBag.MonthlySales as IEnumerable<dynamic>;
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📊 Admin Dashboard</h2>
+
+    <div class="row text-center mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <h3>@ViewBag.TotalUsers</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Total Products</h5>
+                    <h3>@ViewBag.TotalProducts</h3>
+                </div>
+            </div>
+        </div>
+            <div class="col-md-3">
+                <div class="card bg-primary text-white shadow-sm">
+                    <div class="card-body">
+                        <h5>Total Categories</h5>
+                        <h3>@ViewBag.TotalCategories</h3>
+                    </div>
+                </div>
+            </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Total Orders</h5>
+                    <h3>@ViewBag.TotalOrders</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Total Sales</h5>
+                    <h3>@($"{ViewBag.TotalSales:C}")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="text-center mt-5 mb-3">📈 Monthly Sales (Last 6 Months)</h4>
+    <canvas id="salesChart" width="400" height="150"></canvas>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('salesChart');
+        const labels = [
+            @foreach (var item in monthlySales)
+            {
+                    @: '@item.Month',
+            }
+        ];
+        const data = [
+            @foreach (var item in monthlySales)
+            {
+                    @: @item.Total,
+            }
+        ];
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Sales',
+                    data: data,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}

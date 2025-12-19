@@ -1,0 +1,167 @@
+﻿@using Nestica.Models.ViewModels
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "إتمام الطلب";
+}
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+}
+
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">الرئيسية</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("Cart", "Shop")">سلة التسوق</a></li>
+                    <li class="breadcrumb-item active">إتمام الطلب</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-shipping-fast me-2"></i>
+                        معلومات الشحن
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="PlaceOrder">
+                        @Html.AntiForgeryToken()
+
+                        
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                <label asp-for="Email" class="form-label"> Email</label>
+                                    <input asp-for="Email" type="email" class="form-control" required>
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Phone" class="form-label">رقم الهاتف *</label>
+                                    <input asp-for="Phone" class="form-control" required>
+                                    <span asp-validation-for="Phone" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="City" class="form-label">المدينة *</label>
+                                    <input asp-for="City" class="form-control" required>
+                                    <span asp-validation-for="City" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Address" class="form-label">العنوان التفصيلي *</label>
+                            <textarea asp-for="Address" class="form-control" rows="3" required></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PaymentMethod" class="form-label">طريقة الدفع *</label>
+                            <select asp-for="PaymentMethod" class="form-control" required>
+                                <option value="">اختر طريقة الدفع</option>
+                                @foreach (var method in Model.PaymentMethods)
+                                {
+                                    <option value="@method">@method</option>
+                                }
+                            </select>
+                            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Notes" class="form-label">ملاحظات إضافية (اختياري)</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3" placeholder="ملاحظات حول الطلب..."></textarea>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                أوافق على <a href="#">الشروط والأحكام</a> و <a href="#">سياسة الخصوصية</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-check-circle me-2"></i> تأكيد الطلب
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card sticky-top" style="top: 20px;">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>ملخص الطلب</h5>
+                </div>
+                <div class="card-body">
+                    <div class="order-summary">
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                <div class="d-flex align-items-center">
+                                    <img src="@item.ImageUrl" alt="@item.ProductName"
+                                         class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                    <div>
+                                        <h6 class="mb-1">@item.ProductName</h6>
+                                        <small class="text-muted">@item.Quantity × @item.Price.ToString("C")</small>
+                                    </div>
+                                </div>
+                                <span class="fw-bold">@item.Quantity.ToString("C")</span>
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>الإجمالي:</span>
+                            <span class="h5 text-success">@Model.CartTotal.ToString("C")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2 text-muted">
+                            <span>التوصيل:</span>
+                            <span>مجاني</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="h6">المبلغ الإجمالي:</span>
+                            <span class="h5 text-primary">@Model.CartTotal.ToString("C")</span>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="@Url.Action("Cart", "Shop")" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-arrow-right me-1"></i> تعديل السلة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            // التأكد من موافقة الشروط قبل الإرسال
+            $('form').on('submit', function(e) {
+                if (!$('#agreeTerms').is(':checked')) {
+                    e.preventDefault();
+                    alert('يجب الموافقة على الشروط والأحكام قبل متابعة الطلب');
+                }
+            });
+        });
+    </script>
+}
